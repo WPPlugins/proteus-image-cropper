@@ -1,0 +1,603 @@
+/* Proteus Image Cropper (Cropper[Next]) – admin. Brand: Deep Current (ink navy + current aqua) with Firebird fire accents, matching the other Proteus plugins. */
+
+.pic {
+	--px-ink: #0B1B2B;
+	--px-deep: #14304A;
+	--px-line: #23415C;
+	--px-mist: #EAF2F8;
+	--px-muted: #A3B7C8;
+	--px-current: #2DE1C2;
+	--px-teal: #0B7A68;
+	--px-ember: #FF6B2C;
+	--px-ember-text: #C2410C;
+	--px-flare: #FFB547;
+	--px-solar: #FFD166;
+	--px-display: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--pic-accent: var(--px-teal);
+	--pic-accent-soft: #E3F6F1;
+	--pic-ink: #1d2327;
+	--pic-muted: #646970;
+	--pic-line: #dcdcde;
+	--pic-good: #0B7A68;
+	--pic-warn: #9A5B00;
+	--pic-bad: #B32D2E;
+	max-width: 1500px;
+	color: var(--pic-ink);
+}
+
+/* Header band */
+.pic-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 16px 0 14px;
+	padding: 20px 24px;
+	background: var(--px-ink);
+	color: var(--px-mist);
+	border-radius: 16px;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Retro racing stripes, tucked into the top-right corner */
+.pic-head::after {
+	content: '';
+	position: absolute;
+	right: -40px;
+	top: -70px;
+	width: 260px;
+	height: 180px;
+	background: linear-gradient(135deg,
+		transparent 0 38%, #E8402A 38% 43%, transparent 43% 46%,
+		var(--px-ember) 46% 51%, transparent 51% 54%,
+		var(--px-flare) 54% 59%, transparent 59% 62%,
+		var(--px-solar) 62% 67%, transparent 67%);
+	opacity: 0.9;
+	pointer-events: none;
+}
+
+.pic-brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	position: relative;
+	z-index: 1;
+}
+
+.pic-brand svg {
+	flex: 0 0 auto;
+	border-radius: 14px;
+}
+
+.pic-brand-text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.pic-lockup {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.pic-wordmark {
+	font-family: var(--px-display);
+	font-weight: 800;
+	font-size: 28px;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: var(--px-mist);
+}
+
+.pic-product {
+	font-family: var(--px-display);
+	font-weight: 700;
+	font-size: 14px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--px-current);
+}
+
+.pic-sub {
+	margin: 0;
+	color: var(--px-muted);
+	font-size: 13px;
+}
+
+.pic-ver {
+	margin-left: 6px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	border: 1px solid var(--px-line);
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--px-muted);
+}
+
+/* Server status pills, on the dark band */
+.pic__status {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 150px 0 0;
+	position: relative;
+	z-index: 1;
+}
+
+@media (max-width: 960px) {
+	.pic__status {
+		margin-right: 0;
+	}
+}
+
+.pic__status li {
+	margin: 0;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: #0F2337;
+	border: 1px solid var(--px-line);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--px-muted);
+}
+
+.pic__status li.is-good {
+	color: var(--px-current);
+	border-color: rgba(45, 225, 194, 0.35);
+}
+
+.pic__status li.is-bad {
+	color: #FF9A6B;
+	border-color: rgba(255, 107, 44, 0.45);
+}
+
+/* Tabs: segmented pill bar */
+.pic-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 5px;
+	margin: 0 0 4px;
+	background: #fff;
+	border: 1px solid #DCDCDE;
+	border-radius: 12px;
+}
+
+.pic-tab {
+	padding: 8px 16px;
+	border-radius: 8px;
+	color: #3C434A;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.pic-tab:hover {
+	background: #F0F2F4;
+	color: var(--px-ink);
+}
+
+.pic-tab:focus-visible {
+	outline: 2px solid var(--px-teal);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+.pic-tab.is-active {
+	background: var(--px-ink);
+	color: var(--px-mist);
+}
+
+.pic-body {
+	padding-top: 14px;
+}
+
+.pic__intro {
+	margin: 0 0 14px;
+	color: var(--pic-muted);
+	font-size: 14px;
+}
+
+/* Buttons, scoped to this screen */
+.pic .button {
+	border-radius: 8px;
+	border-color: #C3C4C7;
+	color: var(--px-ink);
+}
+
+.pic .button:hover,
+.pic .button:focus {
+	border-color: var(--px-ink);
+	color: var(--px-ink);
+}
+
+.pic .button-primary {
+	background: var(--px-ink);
+	border-color: var(--px-ink);
+	color: #fff;
+}
+
+.pic .button-primary:hover,
+.pic .button-primary:focus {
+	background: var(--px-deep);
+	border-color: var(--px-deep);
+	color: #fff;
+}
+
+.pic__layout {
+	display: grid;
+	grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+@media (max-width: 1100px) {
+	.pic__layout {
+		grid-template-columns: 1fr;
+	}
+	.pic__main {
+		order: -1;
+	}
+}
+
+.pic__panel {
+	background: #fff;
+	border: 1px solid var(--pic-line);
+	border-radius: 14px;
+	padding: 20px 22px;
+	margin-bottom: 16px;
+}
+
+.pic__panel h2 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-family: var(--px-display);
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--px-ink);
+}
+
+.pic__step {
+	display: inline-grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--px-deep);
+	color: var(--px-current);
+	font-family: var(--px-display);
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.pic__panel label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.pic__panel p {
+	margin: 0 0 12px;
+}
+
+.pic__row {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.pic__row[hidden] {
+	display: none;
+}
+
+/* Drop zone */
+.pic__drop {
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 26px 12px;
+	border: 2px dashed #c3c4c7;
+	border-radius: 12px;
+	background: #fafafa;
+	text-align: center;
+	font-weight: 400 !important;
+	color: var(--pic-muted);
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s;
+}
+
+.pic__drop strong {
+	color: var(--pic-ink);
+	font-size: 14px;
+}
+
+.pic__drop .dashicons {
+	width: 36px;
+	height: 36px;
+	font-size: 36px;
+	color: var(--px-ember);
+}
+
+.pic__drop:hover,
+.pic__drop.is-over,
+.pic__drop:focus-within {
+	border-color: var(--pic-accent);
+	background: var(--pic-accent-soft);
+}
+
+.pic__meta {
+	margin: 8px 0 0 !important;
+	font-size: 12px;
+	color: var(--pic-muted);
+	word-break: break-all;
+}
+
+/* Filename with fixed extension */
+.pic__filename {
+	display: flex;
+	align-items: stretch;
+}
+
+.pic__filename input {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.pic__ext {
+	display: flex;
+	align-items: center;
+	padding: 0 10px;
+	border: 1px solid #8c8f94;
+	border-left: 0;
+	border-radius: 0 4px 4px 0;
+	background: #f6f7f7;
+	color: var(--pic-muted);
+}
+
+.pic__actions .button-hero {
+	width: 100%;
+	justify-content: center;
+	text-align: center;
+	background: var(--px-ink);
+	border-color: var(--px-ink);
+	color: #fff;
+	gap: 10px;
+}
+
+/* Fire accent: a small ember dot, as on the other Proteus buttons */
+.pic__actions .button-hero::before {
+	content: '';
+	align-self: center;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--px-ember);
+	box-shadow: 0 0 0 3px rgba(255, 107, 44, 0.25);
+}
+
+.pic__actions .button-hero:hover,
+.pic__actions .button-hero:focus {
+	background: var(--px-deep);
+	border-color: var(--px-deep);
+	color: #fff;
+}
+
+.pic__actions .button-hero:disabled::before {
+	background: #A7AAAD;
+	box-shadow: none;
+}
+
+#pic-progress {
+	width: 100%;
+	height: 8px;
+	margin-top: 10px;
+	accent-color: var(--px-ember);
+}
+
+.pic__notice {
+	margin-top: 10px;
+	font-size: 13px;
+}
+
+.pic__notice:empty {
+	display: none;
+}
+
+.pic__notice--success {
+	color: var(--pic-good);
+}
+
+.pic__notice--error {
+	color: var(--pic-bad);
+}
+
+/* Stage */
+.pic__stage-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.pic__stage-head h2 {
+	margin: 0;
+}
+
+.pic__badge {
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #FFF1E8;
+	color: var(--px-ember-text);
+	border: 1px solid rgba(255, 107, 44, 0.35);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.pic__badge:empty {
+	display: none;
+}
+
+.pic__canvas-wrap {
+	position: relative;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	border-radius: 6px;
+	background:
+		repeating-conic-gradient(#f3f4f6 0% 25%, #fff 0% 50%) 50% / 20px 20px;
+}
+
+#pic-canvas {
+	display: block;
+	max-width: 100%;
+	max-height: 68vh;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.12);
+	cursor: grab;
+	touch-action: none;
+}
+
+#pic-canvas.is-dragging {
+	cursor: grabbing;
+}
+
+#pic-canvas:focus-visible {
+	outline: 3px solid var(--pic-accent);
+	outline-offset: 3px;
+}
+
+.pic__empty {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--pic-muted);
+	pointer-events: none;
+}
+
+.pic__empty[hidden] {
+	display: none;
+}
+
+.pic__zoom {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.pic__zoom input[type="range"] {
+	flex: 1;
+	accent-color: var(--px-ember);
+}
+
+.pic__crop-meta {
+	margin: 10px 0 0 !important;
+	font-size: 13px;
+}
+
+.pic__crop-meta--good {
+	color: var(--pic-good);
+}
+
+.pic__crop-meta--warn {
+	color: var(--pic-warn);
+}
+
+.pic__crop-meta--bad {
+	color: var(--pic-bad);
+}
+
+/* Results */
+.pic__results {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+
+.pic__result {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid var(--pic-line);
+	border-radius: 6px;
+}
+
+.pic__result img {
+	width: 96px;
+	height: 64px;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #f0f0f1;
+}
+
+.pic__result div {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+.pic__result strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pic__result span {
+	color: var(--pic-muted);
+	font-size: 12px;
+}
+
+.pic__result-links {
+	display: flex;
+	gap: 12px;
+}
+
+/* Settings */
+.pic__settings label {
+	display: inline-block;
+	margin-right: 6px;
+}
+
+.pic__preset-table {
+	max-width: 720px;
+	margin-bottom: 8px;
+}
+
+.pic__preset-table td {
+	vertical-align: middle;
+}
+
+.pic__remove-preset {
+	color: var(--pic-bad);
+}
+
+.pic__settings-actions {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.pic__restore {
+	color: var(--pic-muted);
+}
+
+.pic__settings h3 {
+	margin: 24px 0 8px;
+	font-family: var(--px-display);
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--px-ink);
+}
+
+.pic__settings .description {
+	margin-bottom: 14px;
+}
